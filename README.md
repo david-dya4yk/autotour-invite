@@ -1,6 +1,6 @@
 # autotour-invite
 
-Інтерактивне запрошення AUTO TOUR: REBORN (22.12 · 19:00 · STARMAX).
+Інтерактивне запрошення AUTOTOUR: BRAND NEW DAY (22.12 · 19:00 · STARMAX).
 
 Next 16 · React 19 · TypeScript (strict + noUncheckedIndexedAccess, exactOptionalPropertyTypes) · ESLint strictTypeChecked · Prettier · Tailwind 4.
 

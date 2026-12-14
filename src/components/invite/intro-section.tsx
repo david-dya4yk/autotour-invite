@@ -30,8 +30,8 @@ function glyphs(text: string, offset: number): readonly Glyph[] {
   }));
 }
 
-const LINE_ONE = glyphs("AUTO TOUR:", 0);
-const LINE_TWO = glyphs("REBORN", 10);
+const LINE_ONE = glyphs("AUTOTOUR:", 0);
+const LINE_TWO = glyphs("BRAND NEW DAY", 9);
 
 const BACKGROUND = {
   background: "radial-gradient(ellipse 70% 40% at 50% 30%, #2a0202 0%, #000000 70%)",
@@ -66,7 +66,7 @@ function coinLayers(half: number): readonly { id: string; style: CSSProperties }
 }
 
 function glyphStyle(order: number, progress: number): CSSProperties {
-  const lp = easeInOutCubic(clamp01((progress - 0.28 - order * 0.022) / 0.3));
+  const lp = easeInOutCubic(clamp01((progress - 0.28 - order * 0.014) / 0.3));
   const rest = 1 - lp;
   const turn = order % 2 === 1 ? 60 : -60;
   return {
@@ -178,12 +178,12 @@ export function IntroSection({ motion, faceCanvasRef }: IntroSectionProps): JSX.
 
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-7 px-5 perspective-[900px]">
           <h1
-            aria-label="AUTO TOUR: REBORN"
+            aria-label="AUTOTOUR: BRAND NEW DAY"
             className="m-0 text-center font-sans leading-[0.9] font-black tracking-[-0.02em] uppercase transform-3d"
           >
             <span
               aria-hidden
-              className="block text-[clamp(40px,10vw,156px)] whitespace-nowrap text-white transform-3d"
+              className="block text-[clamp(32px,8vw,124px)] whitespace-nowrap text-white transform-3d"
             >
               {LINE_ONE.map((glyph) => (
                 <span
@@ -197,7 +197,7 @@ export function IntroSection({ motion, faceCanvasRef }: IntroSectionProps): JSX.
             </span>
             <span
               aria-hidden
-              className="block text-[clamp(56px,12.5vw,196px)] whitespace-nowrap text-crimson [text-shadow:0_0_60px_rgba(255,22,0,.55)] transform-3d"
+              className="block text-[clamp(34px,9.5vw,148px)] whitespace-nowrap text-crimson [text-shadow:0_0_60px_rgba(255,22,0,.55)] transform-3d"
             >
               {LINE_TWO.map((glyph) => (
                 <span

@@ -4,7 +4,6 @@ import { type JSX, useCallback, useEffect, useRef, useState } from "react";
 
 import coinLogo from "@/assets/coin-logo.png";
 import mascot from "@/assets/mascot.jpg";
-import { attachCardAutoplay } from "@/lib/invite/card-autoplay";
 import { sectionLayout } from "@/lib/invite/layout";
 import { clamp01 } from "@/lib/invite/math";
 import { motionStore } from "@/lib/invite/motion-store";
@@ -45,8 +44,6 @@ export function InvitePage(): JSX.Element {
       renderer.stop();
     };
   }, []);
-
-  useEffect(() => attachCardAutoplay(motionStore), []);
 
   const toggleIgnition = useCallback(() => {
     setIgnited((value) => !value);

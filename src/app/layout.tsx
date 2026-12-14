@@ -20,13 +20,13 @@ const SITE_URL = process.env["NEXT_PUBLIC_SITE_URL"] ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "AUTO TOUR: REBORN — запрошення",
+  title: "AUTOTOUR: BRAND NEW DAY — запрошення",
   description:
     "Запрошуємо тебе стати частиною особливого вечора — презентації нового обличчя AUTO TOUR. 22.12 · 19:00 · Кінотеатр STARMAX.",
   openGraph: {
     type: "website",
     locale: "uk_UA",
-    title: "AUTO TOUR: REBORN — запрошення",
+    title: "AUTOTOUR: BRAND NEW DAY — запрошення",
     description: "Одна епоха завершується. Інша починається. 22.12 · 19:00 · STARMAX.",
   },
   twitter: { card: "summary_large_image" },

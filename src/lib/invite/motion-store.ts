@@ -73,6 +73,9 @@ export class MotionStore {
       this.schedule();
     };
     const onPointerMove = (event: PointerEvent): void => {
+      if (event.pointerType !== "mouse") {
+        return;
+      }
       const { live } = this;
       live.client = { x: event.clientX, y: event.clientY };
       live.pointerX = event.clientX / Math.max(1, live.viewportWidth) - 0.5;

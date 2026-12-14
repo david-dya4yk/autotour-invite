@@ -100,7 +100,7 @@ export function TicketSection({ motion }: TicketSectionProps): JSX.Element {
                 Admit one · VIP
               </p>
               <p className="relative m-0 font-sans text-[clamp(26px,3.6vw,46px)] leading-[1.05] font-black tracking-[-0.01em] wrap-anywhere uppercase">
-                Auto Tour: <span className="text-crimson">Reborn</span>
+                Autotour: <span className="text-crimson">Brand new day</span>
               </p>
               <dl className="relative m-0 flex flex-wrap gap-x-8 gap-y-3.5">
                 {DETAILS.map((detail) => (

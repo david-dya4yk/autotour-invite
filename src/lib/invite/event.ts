@@ -1,13 +1,13 @@
 const CALENDAR_PARAMS = new URLSearchParams({
   action: "TEMPLATE",
-  text: "AUTO TOUR: REBORN",
+  text: "AUTOTOUR: BRAND NEW DAY",
   dates: "20261222T170000Z/20261222T210000Z",
   location: "Кінотеатр STARMAX",
   details: "Презентація нового обличчя AUTO TOUR",
 });
 
 export const EVENT = {
-  title: "AUTO TOUR: REBORN",
+  title: "AUTOTOUR: BRAND NEW DAY",
   date: "22.12",
   time: "19:00",
   venue: "STARMAX",

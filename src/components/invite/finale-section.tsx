@@ -32,7 +32,8 @@ export function FinaleSection({
         fill
         sizes="100vw"
         placeholder="blur"
-        className="object-cover transition-[filter] duration-1200 ease-in-out"
+        draggable={false}
+        className="pointer-events-none object-cover transition-[filter] duration-1200 ease-in-out select-none [-webkit-touch-callout:none]"
         style={{
           filter: ignited ? "saturate(1.2) brightness(.8)" : "saturate(.2) brightness(.35)",
         }}

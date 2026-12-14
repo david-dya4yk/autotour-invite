@@ -106,6 +106,12 @@ export default defineConfig([
     },
   },
   {
+    files: ["src/lib/mascot-icon.tsx"],
+    rules: {
+      "@next/next/no-img-element": "off",
+    },
+  },
+  {
     files: ["**/*.{js,mjs,cjs}"],
     extends: [tseslint.configs.disableTypeChecked],
   },

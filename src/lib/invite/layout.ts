@@ -21,7 +21,7 @@ export function sectionLayout(viewportHeight: number): SectionLayout {
   const v = viewportHeight;
   const intro = 3 * v;
   const manifesto = 2.6 * v;
-  const program = 3 * v;
+  const program = v;
   const ticket = 1.2 * v;
   const finale = v;
   const programStart = intro + manifesto + MARQUEE_HEIGHT;
@@ -47,17 +47,6 @@ export function introProgress(scrollY: number, viewportHeight: number): number {
 
 export function burnProgress(scrollY: number, viewportHeight: number): number {
   return clamp01((introProgress(scrollY, viewportHeight) - 0.03) / 0.3);
-}
-
-export function programProgress(scrollY: number, viewportHeight: number): number {
-  const { programStart } = sectionLayout(viewportHeight);
-  return clamp01((scrollY - programStart - 0.2 * viewportHeight) / (1.6 * viewportHeight));
-}
-
-export function cardStops(viewportHeight: number): readonly [number, number, number] {
-  const base = sectionLayout(viewportHeight).programStart + 0.2 * viewportHeight;
-  const span = 1.6 * viewportHeight;
-  return [base, base + 0.5 * span, base + span];
 }
 
 export function coinDiameter(viewportWidth: number): number {
