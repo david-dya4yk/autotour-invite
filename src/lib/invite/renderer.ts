@@ -124,7 +124,7 @@ export class InviteRenderer {
 
     const dpr = Math.min(window.devicePixelRatio, 1.5);
     const width = Math.round(w * dpr);
-    const height = Math.round(v * dpr);
+    const height = Math.round(live.canvasHeight * dpr);
     const canvas = this.particlesCanvas;
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
@@ -142,13 +142,14 @@ export class InviteRenderer {
 
     const { ctx } = this;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, v);
+    ctx.clearRect(0, 0, w, live.canvasHeight);
 
     const segment = segmentAt(keyframes(v), y);
     drawParticleScene(ctx, this.field, {
       ...segment,
       viewportHeight: v,
       viewportWidth: w,
+      canvasHeight: live.canvasHeight,
       time,
       ignition,
       ignited: live.ignited,

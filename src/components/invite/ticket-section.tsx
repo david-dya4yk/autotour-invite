@@ -34,7 +34,7 @@ const SHINE = {
 export function TicketSection({ motion }: TicketSectionProps): JSX.Element {
   const [tilt, setTilt] = useState<Tilt>(REST);
   const { scrollY: y, viewportHeight: v } = motion;
-  const { ticketStart, ticket } = sectionLayout(v);
+  const { ticketStart } = sectionLayout(v);
   const enter = easeInOutCubic(clamp01((y - ticketStart + 0.7 * v) / (0.6 * v)));
   const heading = easeInOutCubic(clamp01((y - ticketStart + 0.85 * v) / (0.45 * v)));
 
@@ -58,10 +58,10 @@ export function TicketSection({ motion }: TicketSectionProps): JSX.Element {
   };
 
   return (
-    <section aria-label="Квиток" className="relative box-border" style={{ minHeight: ticket }}>
+    <section aria-label="Квиток" className="relative box-border" style={{ minHeight: "120svh" }}>
       <div
         className="relative z-2 box-border flex flex-col items-center justify-center gap-12 px-5 pt-30 pb-20"
-        style={{ minHeight: ticket }}
+        style={{ minHeight: "120svh" }}
       >
         <div
           className="flex flex-col items-center gap-2.5 text-center"

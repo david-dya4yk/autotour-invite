@@ -6,7 +6,6 @@ import { cn } from "@/lib/cn";
 import { EVENT } from "@/lib/invite/event";
 
 type FinaleSectionProps = Readonly<{
-  height: number;
   ignited: boolean;
   onToggleIgnition: () => void;
 }>;
@@ -15,16 +14,12 @@ const SHADE = {
   background: "linear-gradient(180deg, #000000 0%, rgba(0,0,0,.72) 35%, rgba(0,0,0,.6) 100%)",
 };
 
-export function FinaleSection({
-  height,
-  ignited,
-  onToggleIgnition,
-}: FinaleSectionProps): JSX.Element {
+export function FinaleSection({ ignited, onToggleIgnition }: FinaleSectionProps): JSX.Element {
   return (
     <section
       aria-label="Фінал"
       className="relative box-border overflow-hidden"
-      style={{ minHeight: height }}
+      style={{ minHeight: "100svh" }}
     >
       <Image
         src={lava}
@@ -41,7 +36,7 @@ export function FinaleSection({
       <div aria-hidden className="absolute inset-0" style={SHADE} />
       <div
         className="relative z-2 box-border flex flex-col items-center justify-end gap-8.5 px-5 pt-25 pb-20 text-center"
-        style={{ minHeight: height }}
+        style={{ minHeight: "100svh" }}
       >
         <h2 className="m-0 max-w-245 font-sans text-[clamp(32px,5vw,72px)] leading-[1.02] font-black tracking-[-0.02em] text-white uppercase [text-shadow:0_4px_40px_rgba(0,0,0,.9)]">
           Одна епоха завершується.

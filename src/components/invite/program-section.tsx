@@ -183,7 +183,7 @@ export function ProgramSection({ motion }: ProgramSectionProps): JSX.Element {
     <section
       aria-label="Програма вечора"
       className="relative z-2 flex flex-col items-center justify-center gap-9 overflow-hidden py-20"
-      style={{ minHeight: layout.program }}
+      style={{ minHeight: "100svh" }}
     >
       <div
         className="flex flex-col items-center gap-2.5 px-5 text-center"

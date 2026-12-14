@@ -14,6 +14,7 @@ export type MotionLive = {
   scrollY: number;
   viewportHeight: number;
   viewportWidth: number;
+  canvasHeight: number;
   pointerX: number;
   pointerY: number;
   client: { x: number; y: number } | null;
@@ -28,12 +29,22 @@ const SERVER_SNAPSHOT: MotionSnapshot = {
   pointerY: 0,
 };
 
-function resolveViewportHeight(innerHeight: number): number {
-  return innerHeight >= 480 && innerHeight <= 1150 ? innerHeight : FALLBACK_HEIGHT;
+function measureViewport(unit: "svh" | "lvh"): number {
+  const probe = document.createElement("div");
+  probe.style.cssText = `position:fixed;top:0;left:0;width:0;height:100${unit};visibility:hidden;pointer-events:none`;
+  document.body.append(probe);
+  const height = probe.getBoundingClientRect().height;
+  probe.remove();
+  return height > 0 ? height : window.innerHeight;
 }
 
 export class MotionStore {
-  readonly live: MotionLive = { ...SERVER_SNAPSHOT, client: null, ignited: false };
+  readonly live: MotionLive = {
+    ...SERVER_SNAPSHOT,
+    canvasHeight: FALLBACK_HEIGHT,
+    client: null,
+    ignited: false,
+  };
 
   private snapshot: MotionSnapshot = SERVER_SNAPSHOT;
   private readonly listeners = new Set<() => void>();
@@ -68,8 +79,20 @@ export class MotionStore {
       this.schedule();
     };
     const onResize = (): void => {
-      this.live.viewportHeight = resolveViewportHeight(window.innerHeight);
-      this.live.viewportWidth = window.innerWidth;
+      const { live } = this;
+      const viewportHeight = measureViewport("svh");
+      const canvasHeight = measureViewport("lvh");
+      const viewportWidth = window.innerWidth;
+      if (
+        viewportHeight === live.viewportHeight &&
+        canvasHeight === live.canvasHeight &&
+        viewportWidth === live.viewportWidth
+      ) {
+        return;
+      }
+      live.viewportHeight = viewportHeight;
+      live.canvasHeight = canvasHeight;
+      live.viewportWidth = viewportWidth;
       this.schedule();
     };
     const onPointerMove = (event: PointerEvent): void => {
