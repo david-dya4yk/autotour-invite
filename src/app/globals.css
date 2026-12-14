@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
+
+  --color-ember: #ff1600;
+  --color-crimson: #ce0100;
+  --color-blood: #720606;
+  --color-snow: #f2f2f2;
+  --color-mist: #d9d9d9;
+  --color-ash: #b3b3b3;
+  --color-smoke: #4a4a4a;
+
+  --animate-blink: blink 1.2s ease-in-out infinite;
+  --animate-glow: glow 3.2s ease-in-out infinite;
+  --animate-hint: hint 1.6s ease-in-out infinite;
+  --animate-ignite: ignite 1.6s ease-out infinite;
+  --animate-marquee: marquee 26s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 32s linear infinite;
+  --animate-shine: shine 4.5s ease-in-out infinite;
+  --animate-float: float 4.2s ease-in-out infinite;
+  --animate-shadow: shadow 4.2s ease-in-out infinite;
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes hint {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes ignite {
+    0% {
+      box-shadow: 0 0 0 0 rgb(255 22 0 / 0.55);
+    }
+    100% {
+      box-shadow: 0 0 0 34px rgb(255 22 0 / 0);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    55%,
+    100% {
+      transform: translateX(320%) skewX(-18deg);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotateZ(-2deg);
+    }
+    50% {
+      transform: translateY(-16px) rotateZ(2deg);
+    }
+  }
+
+  @keyframes shadow {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(0.82);
+      opacity: 0.6;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: #000;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background: #000;
+  }
+
+  a {
+    color: var(--color-ember);
+  }
+
+  a:hover {
+    color: #fff;
+  }
+}
