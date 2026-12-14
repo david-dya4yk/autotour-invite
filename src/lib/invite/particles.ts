@@ -59,6 +59,7 @@ export type SceneFrame = Readonly<{
   t: number;
   viewportHeight: number;
   viewportWidth: number;
+  canvasHeight: number;
   time: number;
   ignition: number;
   ignited: boolean;
@@ -489,7 +490,7 @@ function drawRoad(
       const k = focal / zq;
       const sx = cx + at(road, q * 3) * k + pointerX * -40 * ((k / focal) * 7);
       const sy = horizon + (1.3 + at(road, q * 3 + 1)) * k;
-      if (sy > v + 10) {
+      if (sy > frame.canvasHeight + 10) {
         continue;
       }
       const fade = Math.min(1, (27 - zr) / 12) * Math.min(1, (zq - 0.7) / 1.5);

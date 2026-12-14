@@ -58,8 +58,7 @@ export function InvitePage(): JSX.Element {
       <canvas
         ref={particlesRef}
         aria-hidden
-        className="pointer-events-none fixed top-0 left-0 z-1 block w-full"
-        style={{ height: v }}
+        className="pointer-events-none fixed top-0 left-0 z-1 block h-lvh w-full"
       />
       <SiteHeader progress={progress} />
       <IntroSection motion={motion} faceCanvasRef={faceRef} />
@@ -67,7 +66,7 @@ export function InvitePage(): JSX.Element {
       <MarqueeSection />
       <ProgramSection motion={motion} />
       <TicketSection motion={motion} />
-      <FinaleSection height={layout.finale} ignited={ignited} onToggleIgnition={toggleIgnition} />
+      <FinaleSection ignited={ignited} onToggleIgnition={toggleIgnition} />
       <SiteFooter />
     </main>
   );

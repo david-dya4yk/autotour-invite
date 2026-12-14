@@ -2,13 +2,7 @@ import Image from "next/image";
 import type { CSSProperties, JSX, RefObject } from "react";
 
 import mascot from "@/assets/mascot.jpg";
-import {
-  coinDepth,
-  coinDiameter,
-  coinHalfThickness,
-  introProgress,
-  sectionLayout,
-} from "@/lib/invite/layout";
+import { coinDepth, coinDiameter, coinHalfThickness, introProgress } from "@/lib/invite/layout";
 import { clamp01, easeInOutCubic } from "@/lib/invite/math";
 import type { MotionSnapshot } from "@/lib/invite/motion-store";
 
@@ -89,12 +83,8 @@ export function IntroSection({ motion, faceCanvasRef }: IntroSectionProps): JSX.
   const gloss = `radial-gradient(circle at ${String(glossX)}% ${String(glossY)}%, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 28%, rgba(255,255,255,0) 52%), linear-gradient(${String(Math.round(120 + rotation))}deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.18) 50%, rgba(255,255,255,0) 60%)`;
 
   return (
-    <section
-      aria-label="Вступ"
-      className="relative"
-      style={{ ...BACKGROUND, height: sectionLayout(v).intro }}
-    >
-      <div className="sticky top-0 z-2 overflow-hidden" style={{ height: v }}>
+    <section aria-label="Вступ" className="relative" style={{ ...BACKGROUND, height: "300svh" }}>
+      <div className="sticky top-0 z-2 h-svh overflow-hidden">
         <div
           aria-hidden
           className="absolute top-[46%] left-1/2 -mt-87.5 -ml-87.5 size-175 rounded-full motion-safe:animate-glow"

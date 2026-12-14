@@ -1,6 +1,5 @@
 import type { JSX } from "react";
 
-import { sectionLayout } from "@/lib/invite/layout";
 import { clamp01 } from "@/lib/invite/math";
 import type { MotionSnapshot } from "@/lib/invite/motion-store";
 
@@ -27,15 +26,8 @@ export function ManifestoSection({ motion }: ManifestoSectionProps): JSX.Element
   const sub = clamp01((reveal - 0.85) / 0.15);
 
   return (
-    <section
-      aria-label="Маніфест"
-      className="relative"
-      style={{ ...BACKGROUND, height: sectionLayout(v).manifesto }}
-    >
-      <div
-        className="sticky top-0 z-2 box-border flex flex-col justify-end px-[clamp(20px,6vw,96px)] pb-[clamp(40px,8vh,90px)]"
-        style={{ height: v }}
-      >
+    <section aria-label="Маніфест" className="relative" style={{ ...BACKGROUND, height: "260svh" }}>
+      <div className="sticky top-0 z-2 box-border flex h-svh flex-col justify-end px-[clamp(20px,6vw,96px)] pb-[clamp(40px,8vh,90px)]">
         <div className="flex max-w-275 flex-col gap-6">
           <p className="m-0 flex flex-wrap gap-x-[0.26em] font-sans text-[clamp(28px,4.2vw,60px)] leading-[1.08] font-extrabold tracking-[-0.02em] [text-shadow:0_2px_30px_rgba(0,0,0,.9)]">
             {WORDS.map((word) => {
