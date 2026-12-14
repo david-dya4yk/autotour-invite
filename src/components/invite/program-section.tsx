@@ -3,6 +3,7 @@ import {
   type JSX,
   type KeyboardEvent,
   type PointerEvent,
+  useEffect,
   useRef,
   useState,
 } from "react";
@@ -87,6 +88,23 @@ export function ProgramSection({ motion }: ProgramSectionProps): JSX.Element {
   const [dragDeg, setDragDeg] = useState(0);
   const [dragging, setDragging] = useState(false);
   const drag = useRef<Drag | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = stage.current;
+    if (element === null) {
+      return undefined;
+    }
+    const blockScroll = (event: TouchEvent): void => {
+      if (drag.current?.axis === "x" && event.cancelable) {
+        event.preventDefault();
+      }
+    };
+    element.addEventListener("touchmove", blockScroll, { passive: false });
+    return () => {
+      element.removeEventListener("touchmove", blockScroll);
+    };
+  }, []);
   const cardWidth = Math.min(420, w * 0.8);
   const cardHeight = Math.min(500, v * 0.56);
   const radius = cardWidth * 0.62;
@@ -141,7 +159,7 @@ export function ProgramSection({ motion }: ProgramSectionProps): JSX.Element {
       return;
     }
     drag.current = null;
-    if (current.axis === "x") {
+    if (current.axis === "x" && event.type === "pointerup") {
       const dx = event.clientX - current.startX;
       if (Math.abs(dx) > SWIPE_THRESHOLD) {
         setTurn((value) => value + (dx < 0 ? 1 : -1));
@@ -180,6 +198,7 @@ export function ProgramSection({ motion }: ProgramSectionProps): JSX.Element {
       </div>
 
       <div
+        ref={stage}
         role="group"
         aria-roledescription="карусель"
         aria-label="Програма вечора, гортай вліво або вправо"
